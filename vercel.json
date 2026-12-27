@@ -1,5 +1,26 @@
 {
+  "framework": "vite",
+  "outputDirectory": "dist",
+  "headers": [
+    {
+      "source": "/api/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
+        }
+      ]
+    }
+  ],
   "rewrites": [
+    {
+      "source": "/api/health",
+      "destination": "https://lksupply-backend.onrender.com/health"
+    },
+    {
+      "source": "/api/:path*",
+      "destination": "https://lksupply-backend.onrender.com/api/:path*"
+    },
     {
       "source": "/(.*)",
       "destination": "/index.html"

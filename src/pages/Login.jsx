@@ -61,11 +61,6 @@ const Login = ({ setUser }) => {
 
       } else {
         // --- LOGIN ---
-        if (username === 'admin' && password === '123') {
-            handleSuccess({ name: 'Super Admin', role: 'ADMIN' });
-            return;
-        }
-
         const response = await api.post('/auth/login', {
             username: username,
             password: password
@@ -74,8 +69,8 @@ const Login = ({ setUser }) => {
         handleSuccess(response.data);
       }
     } catch (err) {
-      console.error(err);
-      setError(isLogin ? "Invalid Username or Password" : "Username or Email already exists");
+      
+      setError(!err.response || err.response.status >= 500 ? "The service is starting or unavailable. Please try again shortly." : isLogin ? "Invalid Username or Password" : "Username or Email already exists");
     } finally {
       setLoading(false);
     }
@@ -173,13 +168,13 @@ const Login = ({ setUser }) => {
 
           <div className='pt-4 text-center border-t border-gray-100'>
             <p className='text-sm text-gray-500'>
-              {isLogin ? "Don't have an account?" : "Already have an account?"}
+              {import.meta.env.PROD ? 'Access is limited to existing accounts. Public registration is closed.' : <>{isLogin ? "Don't have an account?" : "Already have an account?"}
               <button 
                 onClick={() => { setIsLogin(!isLogin); setError(''); }} 
                 className='ml-2 font-bold text-green-700 underline transition-colors hover:text-green-900'
               >
                 {isLogin ? 'Sign up' : 'Log in'}
-              </button>
+              </button></>}
             </p>
           </div>
         </div>
@@ -196,11 +191,11 @@ const Login = ({ setUser }) => {
             <div className="flex gap-4 mt-6">
                 <div className="flex items-center gap-2 px-4 py-2 rounded-lg bg-white/10 backdrop-blur-sm">
                     <CheckCircle size={16} className="text-green-400" />
-                    <span className="text-sm font-medium">Verified Sellers</span>
+                    <span className="text-sm font-medium">Account sign-in</span>
                 </div>
                 <div className="flex items-center gap-2 px-4 py-2 rounded-lg bg-white/10 backdrop-blur-sm">
                     <CheckCircle size={16} className="text-green-400" />
-                    <span className="text-sm font-medium">Gov Approved</span>
+                    <span className="text-sm font-medium">Independent project</span>
                 </div>
             </div>
         </div>

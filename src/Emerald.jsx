@@ -5,7 +5,7 @@ import 'leaflet/dist/leaflet.css'
 const points=[[6.93,79.86],[7.09,80],[6.59,79.96],[7.29,80.63],[7.47,80.62],[6.95,80.79],[6.05,80.22],[5.95,80.55],[6.14,81.12],[9.66,80.02],[9.38,80.4],[8.98,79.9],[9.27,80.81],[8.75,80.5],[8.59,81.22],[7.73,81.67],[7.29,81.67],[7.49,80.36],[8.04,79.84],[8.31,80.4],[7.94,81],[6.99,81.06],[6.87,81.35],[6.69,80.39],[7.25,80.35]]
 import React,{useState,useEffect} from 'react'
 import {Link,useLocation} from 'react-router-dom'
-import {Sprout,Truck,ShoppingBasket,Box,Store,House,ChartColumn,MapPin,Settings,Bell,Menu,ArrowRight,Sun,ClipboardList,Warehouse,ShoppingCart} from 'lucide-react'
+import {Sprout,Truck,ShoppingBasket,Box,Store,House,ChartColumn,MapPin,Settings,Bell,Menu,ArrowRight,Sun,ClipboardList,Warehouse} from 'lucide-react'
 import {ResponsiveContainer,AreaChart,Area,CartesianGrid,XAxis,YAxis,Tooltip} from 'recharts'
 import './emerald.css'
 const CATEGORIES = {
@@ -82,8 +82,7 @@ export default function Emerald({user,logout,addToCart,seedCount}){
  const items=home?[18,8,11,5].map(i=>products[i-1]):products.filter(p=>(category==='All'||p.type===category)&&(p.name+' '+p.district).toLowerCase().includes(q.trim().toLowerCase()))
  return <div className={'emerald '+(dark?'night':'')}>{pathname==='/operations'?<Board toggle={toggle} language={si}/>:<>
  {home&&<div className="seed"><Sprout size={66}/>LK Supply</div>}
- <nav><Logo/><Link to="/">{t('Home','මුල් පිටුව')}</Link><Link to="/market">{t('Marketplace','වෙළඳපොළ')}</Link><Links si={si}/><Link to="/operations">{t('Dashboard','පාලක පුවරුව')}</Link>
- <button onClick={()=>{localStorage.lkLanguage=si?'en':'si';S(!si)}}>{si?'EN':'සිංහල'}</button><button aria-label="Theme" onClick={toggle}><Sun/></button>{pathname==='/marketplace'?<Link to="/cart"><ShoppingCart/> Seed cart ({seedCount})</Link>:<Link to="/basket" aria-label={'Sample basket '+cart.length}><ShoppingCart/>{cart.length}</Link>}<Link className="pill" to={user?'/account':'/login'}>{user?user.name:t('Sign in','පිවිසෙන්න')}</Link></nav>
+ <Links si={si} language={()=>{localStorage.lkLanguage=si?'en':'si';S(!si)}} dark={dark} toggle={toggle} user={user} seeds={pathname==='/marketplace'} count={pathname==='/marketplace'?seedCount:cart.length}/>
  {home&&<><section className="hero"><h1>{t('From farm','ගොවිපළෙන්')}<br/>{t('to ','')}<em>{t('future.','අනාගතයට.')}</em></h1><p>{t('Find fresh produce and follow your delivery across Sri Lanka.','නැවුම් අස්වැන්න සොයන්න. ඔබේ ඇණවුම නිරීක්ෂණය කරන්න.')}</p><Link className="mint" to="/market">{t('Explore marketplace','වෙළඳපොළට')} <ArrowRight/></Link><Link className="glass" to="/tracking"><MapPin/>{t('Track order','ඇණවුම සොයන්න')}</Link></section>
  <section className="journey">{steps.map((Icon,i)=><div key={i}><Icon style={{animationDelay:i*1.6+'s'}}/>{t(['Farm','Collection','Distribution','Retail','Delivery'][i],['ගොවිපළ','එකතු කිරීම','බෙදාහැරීම','වෙළඳසැල','බෙදාදීම'][i])}</div>)}</section></>}
  {track?<Tracking {...{orders,products,points,districts,photo}}/>:pathname==='/marketplace'?<Marketplace addToCart={addToCart} user={user}/>:['/about','/contact','/services'].includes(pathname)?<Info path={pathname}/>:<main><header><h2>{track?t('Track order','ඇණවුම සොයන්න'):basket?t('Your basket','ඔබේ කූඩය'):home?t('Fresh this week.','නැවුම් අස්වැන්න'):pathname==='/account'?'Profile':t('Marketplace','වෙළඳපොළ')}</h2>{pathname!=='/account'&&<small>{t('Sample data','ආදර්ශ දත්ත')}</small>}{home&&<Link to="/market">View all →</Link>}</header>

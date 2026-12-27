@@ -1,6 +1,3 @@
-.emerald nav:has(.pathlinks){gap:14px;padding-inline:3%;font-size:14px}
-.pathlinks{display:flex;gap:15px;align-items:center}
-.pathlinks a:first-child,.pathlinks a.active{border-radius:24px;background:#cbfae1;color:#056043;padding:9px 15px;font-weight:700}
 .emerald .trace{max-width:1340px;padding-inline:4%}
 .trace .banner,.seedShop .shophero{background:linear-gradient(90deg,#00261dfc,#01382bc9 46%,#00261d11),url(/hero.webp) center 54%/cover;border-radius:26px;color:white;padding:46px 5%;margin-bottom:24px}
 .trace .banner span{font-size:11px;font-weight:750;color:#80fbc9;letter-spacing:2px}
@@ -46,5 +43,28 @@
 .seedShop .shophero{margin:0 auto 12px;width:94%;text-align:left}
 .seedShop .shophero p{margin-left:0}
 .seedShop .shophero button{margin-left:0}
-@media(max-width:1180px){.pathlinks{order:5;width:100%;flex-wrap:wrap;gap:12px}.emerald nav:has(.pathlinks){position:relative}}
-@media(max-width:760px){.routegrid{grid-template-columns:minmax(0,1fr)}.routegrid article{padding:18px}.emerald footer.endcap{grid-template-columns:1fr 1fr}.journeyMap{height:240px}.trace .banner{padding:26px 5%}.trace .banner form button{font-size:13px;padding:8px}.trace li{gap:9px}.pathlinks{font-size:13px}.emerald nav:has(.pathlinks){gap:10px}}
+@media(max-width:760px){.routegrid{grid-template-columns:minmax(0,1fr)}.routegrid article{padding:18px}.emerald footer.endcap{grid-template-columns:1fr 1fr}.journeyMap{height:240px}.trace .banner{padding:26px 5%}.trace .banner form button{font-size:13px;padding:8px}.trace li{gap:9px}}
+.emerald nav.lkbar{position:sticky;top:0;z-index:30;flex-wrap:nowrap;gap:12px;padding:13px clamp(16px,4vw,84px);background:linear-gradient(110deg,#032c23fa,#041e19f5);box-shadow:0 4px 24px #001a1221;border-bottom:1px solid #a2ffdc29;color:#effff9;font:600 14px/1.4 Inter,system-ui,sans-serif;white-space:nowrap}
+.lkbar :is(.lkprimary,.lktools,#lk-menu>div),.lkbar button{display:flex;align-items:center;gap:5px}
+.emerald .lkbar :is(a,button){gap:7px;border-radius:12px;min-height:42px;padding:0 12px;transition:background .18s,color .18s}
+.emerald .lkbar .lklogo{font-size:22px;font-weight:800;letter-spacing:-1px;padding:0;color:white}
+.lklogo svg{width:37px;height:37px;padding:6px;border-radius:12px;background:#44e5ab;color:#033a28}
+.lkprimary{margin-inline:auto}
+.lkbar .lkprimary>a,.lkbar .lkmore>button{color:#d8e9e3}
+.emerald .lkbar :is(a,button):hover,.lkbar [aria-expanded=true]{opacity:1;background:#ffffff15}
+.lkbar :focus-visible{outline:2px solid #77ffcf;outline-offset:3px}
+.emerald .lkbar a[aria-current=page]{background:#3ee7a922;color:#75f5c6;box-shadow:inset 0 0 0 1px #63f4c238}
+.lkbar .lktools{border-right:1px solid #ffffff30;padding-right:10px}
+.emerald .lktools button{padding:0 8px}
+.emerald .lkbar .lkaccount{background:#57e9b2;color:#032e24;padding:0 17px;font-weight:750}
+.emerald .lkbar .lkaccount:hover{background:#9afad5}
+.lkaccount span{max-width:106px;overflow:hidden;text-overflow:ellipsis}
+.lkcart{position:relative}
+.lkcart span{position:absolute;right:0;top:0;background:#abf7d7;color:#043929;padding:1px 4px;min-width:17px;text-align:center;font-size:10px;border-radius:20px;font-weight:800}
+.lkmore{position:relative}
+.lkmenu{display:none}
+#lk-more,#lk-menu{position:absolute;top:calc(100% + 8px);right:0;background:#063529;border:1px solid #ffffff26;box-shadow:0 18px 36px #001d1944;border-radius:18px;min-width:205px;padding:9px;max-height:75dvh;overflow:auto}
+#lk-menu>div{border-top:1px solid #ffffff26;margin-top:8px;padding-top:6px;justify-content:space-between}
+@media(max-width:1210px){.lkbar .lkprimary,.lkbar .lktools{display:none}.lkbar .lkmenu{display:block}.lklogo{margin-right:auto}#lk-menu{right:14px;left:auto;width:min(350px,calc(100% - 28px))}}
+@media(max-width:540px){.emerald nav.lkbar{gap:5px;padding:10px 12px}.emerald .lkbar .lklogo{font-size:18px}.lklogo svg{width:32px;height:32px}.emerald .lkbar .lkaccount,.emerald .lkmenu>button{padding:0 9px}.lkaccount span{max-width:68px}.lkaccount svg{display:none}}
+@media(max-width:365px){.lkaccount span{display:none}.lkaccount svg{display:block}}

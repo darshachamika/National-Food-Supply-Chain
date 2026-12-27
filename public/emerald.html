@@ -1,0 +1,53 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>LK Supply | Sample workspace</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f5faf7;color:#071b17;font:16px/1.5 system-ui}header{background:radial-gradient(ellipse at top right,#08795d,transparent 65%),#071b17;color:white;padding:32px 6%}h1{font-size:clamp(36px,6vw,72px);letter-spacing:-.05em;margin:18px 0}span{color:#34d399}button,input{font:inherit;padding:10px 15px;border:1px solid #cadbd3;border-radius:12px;background:white;margin:4px;cursor:pointer}button:hover,button.active{background:#34d399;color:#071b17}main{padding:24px 6%}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}article{background:white;padding:20px;border:1px solid #dfebe6;border-radius:18px}b{display:block;font-size:22px}small{color:#036548}svg{width:100%;height:90px}input{width:min(100%,400px);margin:0 0 20px}</style>
+<header><strong>LK Supply</strong>　<span>Sample data · 27 Dec 2026</span><h1>From farm <span>to future.</span></h1><nav></nav></header>
+<main><input id=q placeholder="Search products, districts or order IDs" aria-label="Search"><div id=out></div><p>Fictional records · No purchases or live updates</p><button id=save>Download dataset ↓ JSON</button></main>
+<script>const CATEGORIES = {
+  Rice: ["Keeri Samba", "Samba", "Nadu", "Red Raw", "White Raw", "Basmati", "Suwandel"],
+  Vegetables: ["Carrots", "Leeks", "Cabbage", "Beans", "Pumpkin", "Brinjal", "Bitter Gourd", "Big Onions", "Red Onions", "Potatoes"],
+  Spices: ["Chilli Powder", "Curry Powder", "Turmeric", "Pepper", "Cinnamon", "Cardamom", "Cloves"],
+  Essentials: ["White Sugar", "Brown Sugar", "Table Salt", "Crystal Salt", "Coconut Oil", "Dhal (Mysore)", "Milk Powder"]
+};
+const districts="Colombo|Gampaha|Kalutara|Kandy|Matale|Nuwara Eliya|Galle|Matara|Hambantota|Jaffna|Kilinochchi|Mannar|Mullaitivu|Vavuniya|Trincomalee|Batticaloa|Ampara|Kurunegala|Puttalam|Anuradhapura|Polonnaruwa|Badulla|Monaragala|Ratnapura|Kegalle".split("|");
+CATEGORIES.Vegetables.push('Tomatoes');
+const prices=[335,280,240,225,290,630,540,360,280,260,580,170,290,410,220,480,330,420,1450,1320,1850,2900,4100,7900,5300,270,310,110,100,860,340,2700];
+const products=Object.entries(CATEGORIES).flatMap(([type,names])=>names.map(name=>({type,name}))).map((p,i)=>({...p,id:i+1,price:prices[i],unit:p.name==='Coconut Oil'?'L':'kg',district:districts[i===7?21:i===10?3:i===17?5:(i*7+19)%25],quantity:i%6===0?35+i:300+i*31,threshold:100}));
+const date=d=>new Date(Date.UTC(2026,11,27-d)).toISOString().slice(0,10);
+const orders=[],history=[];
+for(let d=89;d>=0;d--){
+ for(const p of products)history.push({date:date(d),product:p.id,price:Math.round(p.price*(1+.07*Math.sin(d/8+p.id)*Math.sin(d/17)))});
+ for(let j=0;j<8;j++){
+ const i=orders.length,p=products[i%products.length],qty=2+(i*13+d)%39,price=history[history.length-products.length+p.id-1].price;
+ const stage=Math.min(d,3);
+ orders.push({id:'LK-'+(10001+i),date:date(d),product:p.id,qty,price,total:price*qty,destination:districts[(i*3)%25],status:['Confirmed','Packed','In transit','Delivered'][stage],tracking:['Confirmed','Packed','In transit','Delivered'].slice(0,stage+1).map((status,k)=>({status,date:date(d-k)}))});
+ }}
+const alerts=products.filter(p=>p.quantity<p.threshold);
+const forecast=products.map(p=>({product:p.id,weeklyDemand:Math.round(orders.filter(o=>o.product===p.id&&o.date>=date(27)).reduce((s,o)=>s+o.qty,0)/4)}));
+const dataset={sample:true,asOf:date(0),currency:'LKR',districts,products,orders,history,alerts,forecast};
+
+const tabs=['Overview','Marketplace','Inventory','Orders','Distribution','Forecasts','Alerts','Reports'];
+let tab=tabs[0];
+const money=n=>'Rs. '+n.toLocaleString('en-LK');
+const sum=(a,k)=>a.reduce((s,x)=>s+x[k],0);
+const card=(a,b,c='')=>'<article><small>'+a+'</small><b>'+b+'</b>'+c+'</article>';
+function render(){
+document.querySelector('nav').innerHTML=tabs.map(t=>'<button class="'+(tab===t?'active':'')+'">'+t+'</button>').join('');
+const match=s=>s.toLowerCase().includes(q.value.trim().toLowerCase());
+const ps=products.filter(p=>match([p.name,p.district,p.type].join(' ')));
+const os=orders.filter(o=>match([o.id,o.destination,products[o.product-1].name,o.status].join(' '))).reverse();
+q.hidden=['Overview','Reports'].includes(tab);
+let rows=[];
+if(tab==='Overview'||tab==='Reports'){
+rows=[card('Open orders',orders.filter(o=>o.status!=='Delivered').length),card('In transit',orders.filter(o=>o.status==='In transit').length),card('Low stock',alerts.length),card('90-day order value',money(sum(orders,'total')))];
+for(let w=0;w<(tab==='Reports'?12:1);w++){
+const week=orders.filter(o=>o.date>=date(7*w+6)&&o.date<=date(7*w));
+rows.push(card('Week ending '+date(7*w),money(sum(week,'total')),week.length+' orders'))}
+}else if(tab==='Orders')rows=os.map(o=>card(o.id+' · '+o.destination,products[o.product-1].name,o.qty+' '+products[o.product-1].unit+' · '+money(o.total)+'<details><summary>'+o.status+'</summary>'+o.tracking.map(t=>t.date+' '+t.status).join('<br>')+'</details>'));
+else if(tab==='Distribution')rows=districts.filter(match).map(d=>{const a=orders.filter(o=>o.destination===d);return card('Destination',d,a.length+' orders · '+money(sum(a,'total')))});
+else rows=ps.filter(p=>tab!=='Alerts'||alerts.includes(p)).map(p=>{
+const line=history.filter(h=>h.product===p.id).map((h,i)=>i+','+(10-100*(h.price/p.price-1))).join(' ');
+return card(p.type+' · '+p.district,p.name,tab==='Forecasts'?forecast[p.id-1].weeklyDemand+' '+p.unit+' / week<br>4-week average demand':tab==='Marketplace'?money(p.price)+' / '+p.unit+'<br>90-day price trend<svg viewBox="0 0 89 20"><polyline stroke="#059669" fill="none" points="'+line+'"/></svg>':p.quantity+' '+p.unit+' on hand · '+(alerts.includes(p)?'Low stock':'Available'))});
+out.innerHTML='<h2>'+tab+'</h2><section>'+(rows.join('')||'No matching records')+'</section>'}
+document.querySelector('nav').onclick=e=>{if(e.target.tagName==='BUTTON'){tab=e.target.textContent;q.value='';render()}};
+q.oninput=render;save.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(dataset)],{type:'application/json'}));a.download='LKSupply-sample.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};render()
+</script></html>

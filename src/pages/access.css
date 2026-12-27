@@ -1,0 +1,25 @@
+.access{display:grid;grid-template-columns:1fr 1fr;min-height:100dvh;background:#f6faf7;color:#092c22;font:500 15px/1.5 Inter,system-ui,sans-serif}
+.access-photo{background:linear-gradient(0deg,#021d17e8,transparent 65%,#03271c99),url(/hero.webp) 76% center/cover;color:white;padding:6% 8%;display:flex;flex-direction:column;justify-content:space-between}
+.access-photo a,.access-back,.access-field,.access-submit{display:flex;align-items:center;gap:12px}
+.access-photo a{font-size:25px;font-weight:800;letter-spacing:-1px}
+.access-photo svg,.access-photo span{color:#47efb2}
+.access-photo p{font-size:12px;letter-spacing:.22em}
+.access-photo h1{font-size:clamp(48px,6vw,110px);font-weight:800;line-height:1;letter-spacing:-.062em;margin:18px 0}
+.access-pane{display:grid;place-items:center;padding:36px 6%;background:radial-gradient(ellipse at top right,#d9f9eb,transparent 56%)}
+.access-form{width:min(100%,460px);background:white;padding:clamp(22px,3vw,44px);box-shadow:0 16px 65px #062a2010;border:1px solid #dcebe4;border-radius:28px}
+.access-form h2{font-size:clamp(28px,3vw,40px);letter-spacing:-.05em;font-weight:800;margin-top:23px}
+.access-form p,.access-form small{color:#51665e}
+.access-back,.access-guest{color:#006746;font-size:14px;font-weight:650}
+.access-form nav{display:flex;background:#eff5f2;padding:5px;border-radius:14px;margin:24px 0}
+.access-form nav a{flex:1;text-align:center;padding:10px 3px;font-weight:650;font-size:14px}
+.access-form nav [aria-current]{background:white;color:#006747;border-radius:10px;box-shadow:0 2px 6px #092c2215}
+.access-form label{display:block;font-size:14px;font-weight:650;margin:17px 0 6px}
+.access-field{border:1px solid #c9dcd3;border-radius:12px;padding:0 14px;color:#547769}
+.access-field:focus-within{border-color:#059669;box-shadow:0 0 0 3px #34d39933}
+.access-field input{flex:1;min-width:0;outline:none;color:#092c22;background:transparent;padding:14px 0}
+.access-form svg{width:19px;flex:none}
+.access-submit{border-radius:13px;background:#006747;color:white;font-weight:700;width:100%;justify-content:center;padding:15px;margin:24px 0 18px}
+.access-submit:hover{background:#034c37}.access-submit:disabled{opacity:.7}
+.access-guest{display:block;text-align:center}
+.access-form [role=alert]{padding:11px 14px;margin-top:16px;background:#fff1ee;color:#982c23;border-radius:12px;font-size:14px}
+@media(max-width:760px){.access{display:block}.access-photo{height:180px;padding:20px 6%}.access-photo div{display:none}.access-pane{padding:0 4% 30px}.access-form{margin-top:-90px}.access-form h2{margin-top:16px}}

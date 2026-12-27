@@ -1,3 +1,4 @@
+import api from './api/axios'
 import Emerald from './Emerald';
 import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
@@ -38,7 +39,8 @@ const PublicLayout = ({ children, user, setUser, cartCount }) => (
   </>
 );
 
-const ManagerLayout = ({ children, user, handleLogout }) => {
+const ManagerLayout = ({ restoring, children, user, handleLogout }) => {
+  if(restoring)return <p>Checking session…</p>;
   if (!user || (user.role !== 'MANAGER' && user.role !== 'ADMIN')) {
     return <Navigate to="/login" replace />;
   }
@@ -51,18 +53,27 @@ const ManagerLayout = ({ children, user, handleLogout }) => {
 };
 
 function App() {
-  const [user, setUser] = useState(() => {
-    const savedUser = localStorage.getItem('lksupply_user');
-    return savedUser ? JSON.parse(savedUser) : null;
-  });
-
+  const [user, saveUser] = useState(null);
+  const [restoring,restore]=useState(true);
   const [cartItems, setCartItems] = useState([]);
-
-  useEffect(() => {
-    if (user) localStorage.setItem('lksupply_user', JSON.stringify(user));
-    else localStorage.removeItem('lksupply_user');
-  }, [user]);
-
+  const changed=React.useRef(false)
+  useEffect(()=>{
+    let active=true
+    localStorage.removeItem('lksupply_user')
+    api.get('/auth/me').then(({data})=>{
+      if(active&&!changed.current&&data?.username)saveUser(data)
+    }).catch(()=>{}).finally(()=>{if(active)restore(false)})
+    return ()=>{active=false}
+  },[])
+  async function setUser(next){
+    changed.current=true
+    restore(false)
+    if(!next){
+      try{await api.post('/auth/logout')}
+      catch{alert('Sign out failed. Please try again.');return}
+    }
+    saveUser(next)
+  }
   const addToCart = (product) => { setCartItems([...cartItems, product]); alert(`${product.name} added to cart!`); };
   const removeFromCart = (index) => { const newCart = [...cartItems]; newCart.splice(index, 1); setCartItems(newCart); };
   const clearCart = () => setCartItems([]);
@@ -74,14 +85,15 @@ function App() {
     <Router>
       <ScrollToTop />
       <Routes>
-        {['/','/tracking','/operations','/market','/basket','/account'].map(path=><Route key={path} path={path} element={<Emerald user={user}/>}/>)}
+        {['/','/tracking','/operations','/market','/basket','/account'].map(path=><Route key={path} path={path} element={<Emerald logout={()=>setUser(null)} user={user}/>}/>)}
         <Route path="/about" element={<PublicLayout user={user} setUser={setUser} cartCount={cartItems.length}><About /></PublicLayout>} />
         <Route path="/services" element={<PublicLayout user={user} setUser={setUser} cartCount={cartItems.length}><Services /></PublicLayout>} />
         <Route path="/contact" element={<PublicLayout user={user} setUser={setUser} cartCount={cartItems.length}><Contact /></PublicLayout>} />
         <Route path="/privacy" element={<PublicLayout user={user} setUser={setUser} cartCount={cartItems.length}><PrivacyPolicy /></PublicLayout>} />
         <Route path="/terms" element={<PublicLayout user={user} setUser={setUser} cartCount={cartItems.length}><TermsOfService /></PublicLayout>} />
         <Route path="/:topic" element={<PublicLayout user={user} setUser={setUser} cartCount={cartItems.length}><LearnMorePageWrapper /></PublicLayout>} />
-        <Route path="/login" element={<Login setUser={setUser} />} />
+        <Route path="/signup" element={<Login key="signup" setUser={setUser} />} />
+        <Route path="/login" element={<Login key="login" setUser={setUser} />} />
 
         <Route path="/marketplace" element={
           <PublicLayout user={user} setUser={setUser} cartCount={cartItems.length}>
@@ -96,27 +108,27 @@ function App() {
 
         {/* Dashboard Routes */}
         <Route path="/dashboard" element={
-          <ManagerLayout user={user} handleLogout={() => setUser(null)}>
+          <ManagerLayout restoring={restoring} user={user} handleLogout={() => setUser(null)}>
             <Overview user={user} />
           </ManagerLayout>
         } />
         <Route path="/dashboard/stocks" element={
-          <ManagerLayout user={user} handleLogout={() => setUser(null)}>
+          <ManagerLayout restoring={restoring} user={user} handleLogout={() => setUser(null)}>
             <StockManagement user={user} />
           </ManagerLayout>
         } />
         <Route path="/dashboard/reports" element={
-          <ManagerLayout user={user} handleLogout={() => setUser(null)}>
+          <ManagerLayout restoring={restoring} user={user} handleLogout={() => setUser(null)}>
             <Reports />
           </ManagerLayout>
         } />
         <Route path="/dashboard/alerts" element={
-          <ManagerLayout user={user} handleLogout={() => setUser(null)}>
+          <ManagerLayout restoring={restoring} user={user} handleLogout={() => setUser(null)}>
             <Alerts stocks={stocks} user={user} />
           </ManagerLayout>
         } />
         <Route path="/dashboard/settings" element={
-          <ManagerLayout user={user} handleLogout={() => setUser(null)}>
+          <ManagerLayout restoring={restoring} user={user} handleLogout={() => setUser(null)}>
             <Settings user={user} />
           </ManagerLayout>
         } />

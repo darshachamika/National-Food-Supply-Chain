@@ -1,3 +1,4 @@
+import {Link} from 'react-router-dom'
 import React, { useState, useEffect } from 'react';
 import api from '../api/axios';
 import { ShoppingBag, Plus, Edit2, Trash2, X, Upload } from 'lucide-react';
@@ -5,7 +6,7 @@ import { ShoppingBag, Plus, Edit2, Trash2, X, Upload } from 'lucide-react';
 const Marketplace = ({ addToCart, user }) => { 
   
   const [products, setProducts] = useState([]); 
-  const [category, setCategory] = useState('all');
+  const [category, setCategory] = useState('seeds');
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState(null);
   
@@ -19,18 +20,22 @@ const Marketplace = ({ addToCart, user }) => {
 
   const isPowerUser = user && (user.role === 'MANAGER' || user.role === 'ADMIN');
 
+  const [state,status]=useState('loading')
   const fetchItems = async () => {
     try {
+        if (!user) { status('guest'); return }
+        status('loading')
         const res = await api.get('/marketplace');
-        setProducts(res.data);
-    } catch(e) { console.error("Fetch Error", e); }
+        if(!Array.isArray(res.data))throw Error()
+        setProducts(res.data); status('ready')
+    } catch(e) { status([401,403].includes(e.response?.status)?'guest':'failed') }
   };
 
   useEffect(() => {
     (async () => {
       await fetchItems();
     })();
-  }, []);
+  }, [user]);
 
   const handleInputChange = (e) => {
       setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -137,14 +142,14 @@ const Marketplace = ({ addToCart, user }) => {
     : products.filter(p => p.type.toLowerCase() === category.toLowerCase());
 
   return (
-    <div className="min-h-screen pb-20 bg-gray-50">
+    <div className="seedShop pb-20">
         
         {/* HERO */}
-        <div className="relative py-16 text-center text-white bg-green-700 shadow-xl">
-            <h1 className="mb-2 text-4xl font-bold">Sri Lankan Agriculture Marketplace</h1>
-            <p className="max-w-2xl mx-auto mb-6 text-green-100">Certified government supplies.</p>
+        <div className="shophero">
+            <h1 className="mb-2 text-4xl font-bold">Buy seeds & farm supplies</h1>
+            <p className="max-w-2xl mx-auto mb-6 text-emerald-100">Browse seeds, plants and fertilizer for your next growing season.</p>
             {isPowerUser && (
-                <button onClick={openAddModal} className="flex items-center gap-2 px-6 py-2 mx-auto font-bold text-green-700 bg-white rounded-full hover:bg-green-50">
+                <button onClick={openAddModal} className="flex items-center gap-2 px-6 py-2 mx-auto font-bold text-emerald-700 bg-white rounded-full hover:bg-emerald-50">
                     <Plus size={18} /> Add New Product
                 </button>
             )}
@@ -154,12 +159,12 @@ const Marketplace = ({ addToCart, user }) => {
         <div className="container relative z-10 px-4 mx-auto mb-12 -mt-8">
             <div className="flex flex-wrap justify-center gap-4 p-4 bg-white shadow-lg rounded-xl">
             {['all', 'seeds', 'fertilizer', 'plants'].map((cat) => (
-                <button key={cat} onClick={() => setCategory(cat)} className={`px-6 py-2 rounded-full font-bold capitalize transition-colors ${category === cat ? 'bg-green-600 text-white shadow-md' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}>{cat}</button>
+                <button key={cat} onClick={() => setCategory(cat)} className={`px-6 py-2 rounded-full font-bold capitalize transition-colors ${category === cat ? 'bg-emerald-600 text-white shadow-md' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}>{cat}</button>
             ))}
             </div>
         </div>
 
-        {/* Products */}
+        {state==='guest'?<div className="text-center p-8"><h3>Sign in to see available supplies</h3><Link className="mint" to="/login">Sign in →</Link><Link to="/signup">Create account</Link></div>:state==='loading'?<p role="status" className="text-center">Loading supplies…</p>:state==='failed'?<div className="text-center">Could not load products. <button onClick={fetchItems}>Retry</button></div>:!filteredProducts.length?<div className="text-center"><h3>No listings in this category yet</h3><Link className="mint" to="/market">Explore sample produce →</Link></div>:null}
         <div className="container px-4 mx-auto mt-8">
             <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {filteredProducts.map((product) => (
@@ -171,11 +176,11 @@ const Marketplace = ({ addToCart, user }) => {
                         <div className="p-6">
                             <div className="flex items-start justify-between mb-2">
                                 <h3 className="text-xl font-bold text-gray-900">{product.name}</h3>
-                                <span className="text-lg font-bold text-green-700">{product.price}</span>
+                                <span className="text-lg font-bold text-emerald-700">{product.price}</span>
                             </div>
                             <p className="mb-4 text-sm text-gray-500 line-clamp-2">{product.description}</p>
                             
-                            <button onClick={() => addToCart(product)} className="w-full py-3 mb-3 font-bold text-white bg-gray-900 rounded-xl hover:bg-green-600">Add to Cart</button>
+                            <button onClick={() => addToCart(product)} className="w-full py-3 mb-3 font-bold text-white bg-gray-900 rounded-xl hover:bg-emerald-600">Add to Cart</button>
 
                             {isPowerUser && (
                                 <div className="flex gap-2 pt-3 border-t border-gray-100">
@@ -222,7 +227,7 @@ const Marketplace = ({ addToCart, user }) => {
                             )}
                        </div>
 
-                       <button type="submit" className="w-full py-3 font-bold text-white bg-green-600 shadow-lg rounded-xl hover:bg-green-700">{editingProduct ? 'Update Product' : 'Save Product'}</button>
+                       <button type="submit" className="w-full py-3 font-bold text-white bg-emerald-600 shadow-lg rounded-xl hover:bg-emerald-700">{editingProduct ? 'Update Product' : 'Save Product'}</button>
                    </form>
                </div>
             </div>

@@ -1,3 +1,5 @@
+import {Links,End,Tracking,Info} from './JourneyPages'
+import Marketplace from './pages/Marketplace'
 import {MapContainer,TileLayer,CircleMarker,Popup,Polyline} from 'react-leaflet'
 import 'leaflet/dist/leaflet.css'
 const points=[[6.93,79.86],[7.09,80],[6.59,79.96],[7.29,80.63],[7.47,80.62],[6.95,80.79],[6.05,80.22],[5.95,80.55],[6.14,81.12],[9.66,80.02],[9.38,80.4],[8.98,79.9],[9.27,80.81],[8.75,80.5],[8.59,81.22],[7.73,81.67],[7.29,81.67],[7.49,80.36],[8.04,79.84],[8.31,80.4],[7.94,81],[6.99,81.06],[6.87,81.35],[6.69,80.39],[7.25,80.35]]
@@ -67,26 +69,26 @@ function Board({toggle,language}){
  </main></div>
 }
 
-export default function Emerald({user,logout}){
+export default function Emerald({user,logout,addToCart,seedCount}){
  const {pathname,search}=useLocation()
  const home=pathname==='/',track=pathname==='/tracking',basket=pathname==='/basket'
  const [si,S]=useState(localStorage.lkLanguage==='si'),[dark,D]=useState(localStorage.lkTheme==='dark')
- const [q,Q]=useState(''),[category,C]=useState('All'),[id,I]=useState(new URLSearchParams(search).get('id')||''),[cart,A]=useState(()=>JSON.parse(sessionStorage.lkSample||'[]')),[done,B]=useState(false)
+ const [q,Q]=useState(''),[category,C]=useState('All'),[cart,A]=useState(()=>JSON.parse(sessionStorage.lkSample||'[]')),[done,B]=useState(false)
  const toggle=()=>{localStorage.lkTheme=dark?'light':'dark';D(!dark)}
  const t=(a,b)=>si?b:a
  useEffect(()=>{sessionStorage.lkSample=JSON.stringify(cart)},[cart])
- useEffect(()=>{I(new URLSearchParams(search).get('id')||'');B(false)},[search,pathname])
- const order=orders.find(o=>o.id===id.trim().toUpperCase())
+ useEffect(()=>{B(false)},[search,pathname])
+
  const items=home?[18,8,11,5].map(i=>products[i-1]):products.filter(p=>(category==='All'||p.type===category)&&(p.name+' '+p.district).toLowerCase().includes(q.trim().toLowerCase()))
  return <div className={'emerald '+(dark?'night':'')}>{pathname==='/operations'?<Board toggle={toggle} language={si}/>:<>
  {home&&<div className="seed"><Sprout size={66}/>LK Supply</div>}
- <nav><Logo/><Link to="/">{t('Home','මුල් පිටුව')}</Link><Link to="/market">{t('Marketplace','වෙළඳපොළ')}</Link><Link to="/tracking">{t('Track order','ඇණවුම සොයන්න')}</Link><Link to="/operations">{t('Dashboard','පාලක පුවරුව')}</Link>
- <button onClick={()=>{localStorage.lkLanguage=si?'en':'si';S(!si)}}>{si?'EN':'සිංහල'}</button><button aria-label="Theme" onClick={toggle}><Sun/></button><Link to="/basket"><ShoppingCart/>{cart.length}</Link><Link className="pill" to={user?'/account':'/login'}>{user?user.name:t('Sign in','පිවිසෙන්න')}</Link></nav>
+ <nav><Logo/><Link to="/">{t('Home','මුල් පිටුව')}</Link><Link to="/market">{t('Marketplace','වෙළඳපොළ')}</Link><Links si={si}/><Link to="/operations">{t('Dashboard','පාලක පුවරුව')}</Link>
+ <button onClick={()=>{localStorage.lkLanguage=si?'en':'si';S(!si)}}>{si?'EN':'සිංහල'}</button><button aria-label="Theme" onClick={toggle}><Sun/></button>{pathname==='/marketplace'?<Link to="/cart"><ShoppingCart/> Seed cart ({seedCount})</Link>:<Link to="/basket" aria-label={'Sample basket '+cart.length}><ShoppingCart/>{cart.length}</Link>}<Link className="pill" to={user?'/account':'/login'}>{user?user.name:t('Sign in','පිවිසෙන්න')}</Link></nav>
  {home&&<><section className="hero"><h1>{t('From farm','ගොවිපළෙන්')}<br/>{t('to ','')}<em>{t('future.','අනාගතයට.')}</em></h1><p>{t('Find fresh produce and follow your delivery across Sri Lanka.','නැවුම් අස්වැන්න සොයන්න. ඔබේ ඇණවුම නිරීක්ෂණය කරන්න.')}</p><Link className="mint" to="/market">{t('Explore marketplace','වෙළඳපොළට')} <ArrowRight/></Link><Link className="glass" to="/tracking"><MapPin/>{t('Track order','ඇණවුම සොයන්න')}</Link></section>
  <section className="journey">{steps.map((Icon,i)=><div key={i}><Icon style={{animationDelay:i*1.6+'s'}}/>{t(['Farm','Collection','Distribution','Retail','Delivery'][i],['ගොවිපළ','එකතු කිරීම','බෙදාහැරීම','වෙළඳසැල','බෙදාදීම'][i])}</div>)}</section></>}
- <main><header><h2>{track?t('Track order','ඇණවුම සොයන්න'):basket?t('Your basket','ඔබේ කූඩය'):home?t('Fresh this week.','නැවුම් අස්වැන්න'):pathname==='/account'?'Profile':t('Marketplace','වෙළඳපොළ')}</h2>{pathname!=='/account'&&<small>{t('Sample data','ආදර්ශ දත්ත')}</small>}{home&&<Link to="/market">View all →</Link>}</header>
- {pathname==='/account'?<article>{user?<><h3>{user.name}</h3><p>{user.role}</p><button className="mint" onClick={logout}>Sign out</button><Link to="/marketplace">Connected marketplace →</Link>{['ADMIN','MANAGER'].includes(user.role)&&<p><Link to="/dashboard">Staff dashboard →</Link></p>}</>:<Link to="/login">Sign in</Link>}</article>:track?<article><p>Enter a sample order number, for example <button onClick={()=>I('LK-10712')}>LK-10712</button></p><input aria-label="Order number" value={id} placeholder="LK-10712" onChange={e=>I(e.target.value)}/>{order?<><h3>{products[order.product-1].name} → {order.destination}</h3>{order.tracking.map(s=><div className="line" key={s.status}><Truck/>{s.status}<b>{s.date}</b></div>)}</>:id&&'No matching sample order.'}</article>:basket?<article>{cart.map((i,index)=><div className="line" key={index}>{products[i-1].name} · 1 {products[i-1].unit} {money(products[i-1].price)}<button onClick={()=>A(cart.filter((_,j)=>j!==index))}>Remove</button></div>)}{cart.length?<><h3>Total {money(cart.reduce((s,i)=>s+products[i-1].price,0))}</h3><button className="mint" onClick={()=>{A([]);B(true)}}>Simulate checkout</button></>:done?'Simulation complete. No payment or delivery was requested.':<Link to="/market">Browse products →</Link>}</article>:<>
+ {track?<Tracking {...{orders,products,points,districts,photo}}/>:pathname==='/marketplace'?<Marketplace addToCart={addToCart} user={user}/>:['/about','/contact','/services'].includes(pathname)?<Info path={pathname}/>:<main><header><h2>{track?t('Track order','ඇණවුම සොයන්න'):basket?t('Your basket','ඔබේ කූඩය'):home?t('Fresh this week.','නැවුම් අස්වැන්න'):pathname==='/account'?'Profile':t('Marketplace','වෙළඳපොළ')}</h2>{pathname!=='/account'&&<small>{t('Sample data','ආදර්ශ දත්ත')}</small>}{home&&<Link to="/market">View all →</Link>}</header>
+ {pathname==='/account'?<article>{user?<><h3>{user.name}</h3><p>{user.role}</p><button className="mint" onClick={logout}>Sign out</button><Link to="/marketplace">Connected marketplace →</Link>{['ADMIN','MANAGER'].includes(user.role)&&<p><Link to="/dashboard">Staff dashboard →</Link></p>}</>:<Link to="/login">Sign in</Link>}</article>:basket?<article>{cart.map((i,index)=><div className="line" key={index}>{products[i-1].name} · 1 {products[i-1].unit} {money(products[i-1].price)}<button onClick={()=>A(cart.filter((_,j)=>j!==index))}>Remove</button></div>)}{cart.length?<><h3>Total {money(cart.reduce((s,i)=>s+products[i-1].price,0))}</h3><button className="mint" onClick={()=>{A([]);B(true)}}>Simulate checkout</button></>:done?'Simulation complete. No payment or delivery was requested.':<Link to="/market">Browse products →</Link>}</article>:<>
  {!home&&<><input value={q} onChange={e=>Q(e.target.value)} placeholder="Search product or district"/><select aria-label="Category" value={category} onChange={e=>C(e.target.value)}>{['All',...Object.keys(CATEGORIES)].map(c=><option key={c}>{c}</option>)}</select></>}
  <section className="goods">{items.map(p=><article key={p.id}>{photo(p)}<div><h3>{p.name}</h3><button disabled={cart.filter(i=>i===p.id).length>=p.quantity} onClick={()=>A([...cart,p.id])}>+ {t('Add','එකතු කරන්න')}</button><p>{p.district}</p><b>{money(p.price)} / {p.unit}</b>{!home&&<details><summary>Stock & price trend</summary>{p.quantity} {p.unit} available · 90 days<svg viewBox="0 0 89 20"><polyline stroke="#059669" fill="none" points={history.filter(h=>h.product===p.id).map((h,i)=>i+','+(10-100*(h.price/p.price-1))).join(' ')}/></svg></details>}</div></article>)}</section>{!items.length&&'No matching products.'}</>}
- </main><footer><Logo/><Link to="/operations">Sample dashboard</Link><Link to="/marketplace">Connected marketplace</Link><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link></footer></>}</div>
+ </main>}<End/></>}</div>
 }

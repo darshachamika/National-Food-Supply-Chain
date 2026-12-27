@@ -85,21 +85,16 @@ function App() {
     <Router>
       <ScrollToTop />
       <Routes>
-        {['/','/tracking','/operations','/market','/basket','/account'].map(path=><Route key={path} path={path} element={<Emerald logout={()=>setUser(null)} user={user}/>}/>)}
-        <Route path="/about" element={<PublicLayout user={user} setUser={setUser} cartCount={cartItems.length}><About /></PublicLayout>} />
-        <Route path="/services" element={<PublicLayout user={user} setUser={setUser} cartCount={cartItems.length}><Services /></PublicLayout>} />
-        <Route path="/contact" element={<PublicLayout user={user} setUser={setUser} cartCount={cartItems.length}><Contact /></PublicLayout>} />
+        {['/','/tracking','/operations','/market','/basket','/account','/about','/services','/contact','/marketplace'].map(path=><Route key={path} path={path} element={<Emerald addToCart={addToCart} seedCount={cartItems.length} logout={()=>setUser(null)} user={user}/>}/>)}
+
+
+
         <Route path="/privacy" element={<PublicLayout user={user} setUser={setUser} cartCount={cartItems.length}><PrivacyPolicy /></PublicLayout>} />
         <Route path="/terms" element={<PublicLayout user={user} setUser={setUser} cartCount={cartItems.length}><TermsOfService /></PublicLayout>} />
         <Route path="/:topic" element={<PublicLayout user={user} setUser={setUser} cartCount={cartItems.length}><LearnMorePageWrapper /></PublicLayout>} />
         <Route path="/signup" element={<Login key="signup" setUser={setUser} />} />
         <Route path="/login" element={<Login key="login" setUser={setUser} />} />
 
-        <Route path="/marketplace" element={
-          <PublicLayout user={user} setUser={setUser} cartCount={cartItems.length}>
-            <Marketplace addToCart={addToCart} user={user} />
-          </PublicLayout>
-        } />
         <Route path="/cart" element={
           <PublicLayout user={user} setUser={setUser} cartCount={cartItems.length}>
             <Cart cartItems={cartItems} removeFromCart={removeFromCart} clearCart={clearCart} />

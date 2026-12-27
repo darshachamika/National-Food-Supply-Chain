@@ -1,0 +1,50 @@
+.emerald nav:has(.pathlinks){gap:14px;padding-inline:3%;font-size:14px}
+.pathlinks{display:flex;gap:15px;align-items:center}
+.pathlinks a:first-child,.pathlinks a.active{border-radius:24px;background:#cbfae1;color:#056043;padding:9px 15px;font-weight:700}
+.emerald .trace{max-width:1340px;padding-inline:4%}
+.trace .banner,.seedShop .shophero{background:linear-gradient(90deg,#00261dfc,#01382bc9 46%,#00261d11),url(/hero.webp) center 54%/cover;border-radius:26px;color:white;padding:46px 5%;margin-bottom:24px}
+.trace .banner span{font-size:11px;font-weight:750;color:#80fbc9;letter-spacing:2px}
+.trace .banner h1{font-size:clamp(32px,4vw,58px);margin:12px 0 20px;letter-spacing:-.045em}
+.trace .banner p{max-width:52ch;font-size:18px}
+.trace .banner form{background:white;padding:5px;border-radius:16px;display:flex;max-width:510px;margin:0 0 15px;color:#062b20}
+.trace .banner input{margin:0;min-width:0;flex:1;background:white;border:0;font-weight:650}
+.trace .banner form button{background:#48ecb1;padding:10px 16px;border-radius:12px;font-weight:750}
+.trace .banner div button{margin:3px 6px 0 0;font-size:13px;background:#ffffff20;padding:5px 10px;border-radius:16px}
+.routegrid{display:grid;grid-template-columns:1fr 1.25fr;gap:22px;margin-top:22px}
+.routegrid article{height:100%;padding:26px}
+.routegrid article>p,.routegrid details p{margin:12px 0;opacity:.8}
+.routegrid article>svg{color:#059669;margin-bottom:12px}
+.routegrid article a{color:#07986c;font-weight:700}
+.routegrid header{justify-content:space-between}
+.routegrid header:has(svg){justify-content:flex-start}
+.routegrid .cargo,.trace li{display:flex;align-items:center;gap:16px}
+.cargo .crop{width:74px;aspect-ratio:1;border-radius:15px;overflow:hidden}
+.cargo .placeholder{font-size:10px;gap:1px}
+.trace li{position:relative;margin-top:26px;opacity:.65}
+.trace li svg{background:var(--bg);padding:10px;width:42px;height:42px;border-radius:50%;flex:none}
+.trace li:not(:last-child):after{content:'';position:absolute;left:20px;top:calc(50% + 21px);height:calc(100% - 16px);border-left:2px dashed var(--edge)}
+.trace li.reached{opacity:1}
+.trace li.reached svg{background:#036849;color:white}
+.trace li.reached:not([aria-current]):after{border-left:3px solid #059669}
+.trace li[aria-current] svg{box-shadow:0 0 0 6px #10b98130}
+.trace li time{margin-left:auto;white-space:nowrap;font-size:13px}
+.trace li p{font-size:13px}
+.journeyMap{height:330px;border-radius:16px;isolation:isolate;z-index:0;color:#143328}
+.trace .moving{animation:shipment 1.2s linear infinite}
+@keyframes shipment{to{stroke-dashoffset:-34}}
+@media(prefers-reduced-motion:reduce){.trace .moving{animation:none}}
+.trace textarea{display:block;width:100%;padding:14px;border:1px solid var(--edge);background:var(--bg);border-radius:14px;min-height:140px}
+.trace details{border-top:1px solid var(--edge);padding:18px 0}
+.trace summary{cursor:pointer;font-weight:700}
+.emerald footer.endcap{background:radial-gradient(ellipse at left bottom,#095640,transparent 60%),#021e17;display:grid;grid-template-columns:2fr repeat(3,1fr);padding:52px 6% 26px;gap:30px}
+.endcap section{display:grid;align-self:start;gap:12px;color:#c7dfd6;font-size:14px}
+.endcap b{color:#70eebc}
+.endcap section a{display:flex;align-items:center;gap:8px}
+.endcap>div{grid-column:1/-1;display:flex;gap:18px;flex-wrap:wrap;border-top:1px solid #ffffff30;padding-top:20px;font-size:13px}
+.endcap button{margin-left:auto}
+.seedShop{color:#092c22;background:#f5faf7;padding-top:22px}
+.seedShop .shophero{margin:0 auto 12px;width:94%;text-align:left}
+.seedShop .shophero p{margin-left:0}
+.seedShop .shophero button{margin-left:0}
+@media(max-width:1180px){.pathlinks{order:5;width:100%;flex-wrap:wrap;gap:12px}.emerald nav:has(.pathlinks){position:relative}}
+@media(max-width:760px){.routegrid{grid-template-columns:minmax(0,1fr)}.routegrid article{padding:18px}.emerald footer.endcap{grid-template-columns:1fr 1fr}.journeyMap{height:240px}.trace .banner{padding:26px 5%}.trace .banner form button{font-size:13px;padding:8px}.trace li{gap:9px}.pathlinks{font-size:13px}.emerald nav:has(.pathlinks){gap:10px}}

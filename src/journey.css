@@ -45,7 +45,7 @@
 .seedShop .shophero button{margin-left:0}
 @media(max-width:760px){.routegrid{grid-template-columns:minmax(0,1fr)}.routegrid article{padding:18px}.emerald footer.endcap{grid-template-columns:1fr 1fr}.journeyMap{height:240px}.trace .banner{padding:26px 5%}.trace .banner form button{font-size:13px;padding:8px}.trace li{gap:9px}}
 .emerald nav.lkbar{position:sticky;top:0;z-index:30;flex-wrap:nowrap;gap:12px;padding:13px clamp(16px,4vw,84px);background:linear-gradient(110deg,#032c23fa,#041e19f5);box-shadow:0 4px 24px #001a1221;border-bottom:1px solid #a2ffdc29;color:#effff9;font:600 14px/1.4 Inter,system-ui,sans-serif;white-space:nowrap}
-.lkbar :is(.lkprimary,.lktools,#lk-menu>div),.lkbar button{display:flex;align-items:center;gap:5px}
+.lkbar .lkprimary,.lkbar .lktools,#lk-menu>div,.lkbar button{display:flex;align-items:center;gap:5px}
 .emerald .lkbar :is(a,button){gap:7px;border-radius:12px;min-height:42px;padding:0 12px;transition:background .18s,color .18s}
 .emerald .lkbar .lklogo{font-size:22px;font-weight:800;letter-spacing:-1px;padding:0;color:white}
 .lklogo svg{width:37px;height:37px;padding:6px;border-radius:12px;background:#44e5ab;color:#033a28}

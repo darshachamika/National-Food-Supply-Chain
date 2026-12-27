@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../api/axios'; 
-import lgImage from '../assets/lg.avif'; 
+const lgImage = '/hero.webp'; 
 import { User, Mail, Lock, ArrowRight, CheckCircle } from 'lucide-react';
 
 const Login = ({ setUser }) => {
@@ -84,7 +84,7 @@ const Login = ({ setUser }) => {
         <div className='w-full max-w-md space-y-6'>
           
           <div className='text-left'>
-            <h1 className='text-4xl font-extrabold tracking-tight text-green-800'>
+            <h1 className='text-4xl font-extrabold tracking-tight text-emerald-800'>
               {isLogin ? 'Welcome Back' : 'Create Account'}
             </h1>
             <p className='mt-2 text-gray-500'>
@@ -111,7 +111,7 @@ const Login = ({ setUser }) => {
                   type="text" 
                   value={username} 
                   onChange={(e) => setUsername(e.target.value)} 
-                  className='w-full py-3 pl-10 pr-4 transition-all border border-gray-300 outline-none rounded-xl focus:ring-2 focus:ring-green-500 focus:border-transparent' 
+                  className='w-full py-3 pl-10 pr-4 transition-all border border-gray-300 outline-none rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-transparent' 
                   placeholder='Enter username' 
                   required 
                 />
@@ -130,7 +130,7 @@ const Login = ({ setUser }) => {
                     type="email" 
                     value={email} 
                     onChange={(e) => setEmail(e.target.value)} 
-                    className='w-full py-3 pl-10 pr-4 transition-all border border-gray-300 outline-none rounded-xl focus:ring-2 focus:ring-green-500' 
+                    className='w-full py-3 pl-10 pr-4 transition-all border border-gray-300 outline-none rounded-xl focus:ring-2 focus:ring-emerald-500' 
                     placeholder='name@example.com' 
                     required 
                     />
@@ -149,7 +149,7 @@ const Login = ({ setUser }) => {
                   type="password" 
                   value={password} 
                   onChange={(e) => setPassword(e.target.value)} 
-                  className='w-full py-3 pl-10 pr-4 transition-all border border-gray-300 outline-none rounded-xl focus:ring-2 focus:ring-green-500' 
+                  className='w-full py-3 pl-10 pr-4 transition-all border border-gray-300 outline-none rounded-xl focus:ring-2 focus:ring-emerald-500' 
                   placeholder='••••••••' 
                   required 
                 />
@@ -159,7 +159,7 @@ const Login = ({ setUser }) => {
             <button 
               type="submit" 
               disabled={loading}
-              className='flex items-center justify-center w-full gap-2 px-4 py-3 font-bold text-white transition-all transform bg-green-700 shadow-lg rounded-xl hover:bg-green-800 hover:shadow-green-900/30 disabled:opacity-50 active:scale-95'
+              className='flex items-center justify-center w-full gap-2 px-4 py-3 font-bold text-white transition-all transform bg-emerald-700 shadow-lg rounded-xl hover:bg-emerald-800 hover:shadow-emerald-900/30 disabled:opacity-50 active:scale-95'
             >
               {loading ? 'Processing...' : (isLogin ? 'Sign In' : 'Create Account')}
               {!loading && <ArrowRight size={18} />}
@@ -171,7 +171,7 @@ const Login = ({ setUser }) => {
               {import.meta.env.PROD ? 'Access is limited to existing accounts. Public registration is closed.' : <>{isLogin ? "Don't have an account?" : "Already have an account?"}
               <button 
                 onClick={() => { setIsLogin(!isLogin); setError(''); }} 
-                className='ml-2 font-bold text-green-700 underline transition-colors hover:text-green-900'
+                className='ml-2 font-bold text-emerald-700 underline transition-colors hover:text-emerald-900'
               >
                 {isLogin ? 'Sign up' : 'Log in'}
               </button></>}
@@ -181,20 +181,20 @@ const Login = ({ setUser }) => {
       </div>
 
       {/* RIGHT SIDE - IMAGE */}
-      <div className='relative hidden w-1/2 bg-green-900 md:block'>
-        <img src={lgImage} alt="Sri Lanka Agriculture" className='absolute inset-0 object-cover w-full h-full opacity-80 mix-blend-overlay' />
-        <div className="absolute inset-0 flex flex-col justify-end p-12 text-white bg-gradient-to-t from-green-900/90 to-transparent">
+      <div className='relative hidden w-1/2 bg-emerald-900 md:block'>
+        <img src={lgImage} alt="Sri Lanka Agriculture" className='absolute inset-0 object-cover w-full h-full opacity-95' />
+        <div className="absolute inset-0 flex flex-col justify-end p-12 text-white bg-gradient-to-t from-emerald-900/90 to-transparent">
             <h2 className="mb-2 text-3xl font-bold">Empowering Farmers.</h2>
-            <p className="text-lg text-green-100">Join the national digital supply chain network today.</p>
+            <p className="text-lg text-emerald-100">Manage your marketplace and stock with LK Supply.</p>
             
             {/* Trust Badges */}
             <div className="flex gap-4 mt-6">
                 <div className="flex items-center gap-2 px-4 py-2 rounded-lg bg-white/10 backdrop-blur-sm">
-                    <CheckCircle size={16} className="text-green-400" />
+                    <CheckCircle size={16} className="text-emerald-400" />
                     <span className="text-sm font-medium">Account sign-in</span>
                 </div>
                 <div className="flex items-center gap-2 px-4 py-2 rounded-lg bg-white/10 backdrop-blur-sm">
-                    <CheckCircle size={16} className="text-green-400" />
+                    <CheckCircle size={16} className="text-emerald-400" />
                     <span className="text-sm font-medium">Independent project</span>
                 </div>
             </div>

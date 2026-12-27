@@ -1,0 +1,53 @@
+.emerald{--bg:#f5faf7;--card:white;--ink:#071b17;--edge:#dae7df;--mint:#40e9aa;color:var(--ink);background:var(--bg);font:500 15px/1.5 Inter,system-ui,sans-serif;min-height:100vh}
+.emerald.night{--bg:#0b211b;--ink:#f2fff8;--card:#14332b;--edge:#31514a}
+.emerald :is(nav,footer,header,.line,.brand,aside a,aside button,nav a,.mint,.glass){display:flex;align-items:center;gap:12px}
+.emerald :is(nav,footer){flex-wrap:wrap;gap:1.7vw;background:#031e18;color:white;padding:16px 5%}
+.emerald nav{position:sticky;top:0;z-index:5;background:#031e18f5;backdrop-filter:blur(14px)}
+.emerald .brand{font-size:22px;font-weight:800;letter-spacing:-1px;margin-right:auto;color:white;white-space:nowrap}
+.emerald .brand svg{color:var(--mint);width:32px;height:32px}
+.emerald .pill,.emerald .glass{background:#ffffff20;border:1px solid #fff7;border-radius:12px;padding:9px 16px}
+.emerald .hero{background:linear-gradient(90deg,#001911f5,transparent 80%),url(/hero.webp) center 59%/cover;color:white;padding:clamp(55px,6vw,105px) 6%}
+.emerald h1{font-size:clamp(50px,6vw,105px);font-weight:800;letter-spacing:-.06em;line-height:1.04}
+.emerald em{color:var(--mint);font-style:normal}
+.emerald .hero p{font-size:clamp(18px,1.6vw,25px);max-width:36ch;margin:22px 0}
+.emerald .mint,.emerald .glass{display:inline-flex;font-weight:700;padding:15px 22px;margin:6px 12px 6px 0;border-radius:14px;transition:.25s;backdrop-filter:blur(10px)}
+.emerald .mint,.emerald .active{background:var(--mint);color:#03271c}
+.emerald :is(a,button):hover{opacity:.82}
+.emerald .journey{background:#031e18;color:white;display:flex;padding:25px 3%;text-align:center}
+.journey div{flex:1;position:relative;z-index:0}
+.journey div:not(:last-child):after{content:'';position:absolute;left:50%;width:100%;top:32px;background:#63897c;height:2px;z-index:-1}
+.journey svg{margin:0 auto 8px;border-radius:100%;width:65px;height:65px;background:#03251c;padding:15px;border:1px solid #abcfc2;animation:harvest 8s infinite}
+@keyframes harvest{0%,17%{color:#63ffbe;box-shadow:0 0 25px #34d39995;border-color:#34d399}22%,100%{color:white}}
+.emerald main{padding:30px 5% 64px;min-width:0;max-width:1750px;margin:auto}
+.emerald header,.emerald .line{flex-wrap:wrap;margin-bottom:20px}
+.emerald header a,.emerald header button,.emerald header select{margin-left:auto}
+.emerald h2{font-size:clamp(26px,2.6vw,45px);font-weight:800;letter-spacing:-.045em}
+.emerald h3,.emerald strong{font-size:20px;font-weight:750;letter-spacing:-.025em}
+.emerald small{background:#d6f9ea;color:#065438;padding:5px 10px;border-radius:30px;font-weight:650}
+.goods,.stats,.emerald .split{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-bottom:20px}
+.emerald article,.emerald .stats button{padding:21px;background:var(--card);border:1px solid var(--edge);border-radius:19px;box-shadow:0 6px 17px #092f2110;min-width:0}
+.emerald .goods article{padding:0;overflow:hidden}
+.goods article>div+div{padding:15px}
+.goods button{float:right;background:#006749;color:white;border-radius:10px;padding:7px 11px}
+.crop{background-image:url(/farm.webp);background-size:200% 200%;aspect-ratio:1.4}
+.crop.placeholder{background:linear-gradient(135deg,#033d32,#087956);color:white;display:grid;place-content:center;justify-items:center;gap:10px}
+.emerald :is(input,select){border:1px solid var(--edge);background:var(--card);padding:12px;border-radius:12px;max-width:100%;margin:5px 10px 16px 0}
+.emerald .board{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+.emerald aside{background:#031e18;color:white;padding:24px 13px}
+.emerald aside :is(button,a){padding:13px;border-radius:12px;width:100%;margin-bottom:8px}
+.emerald .board main{width:100%;padding:28px 3%}
+.board .stats button{text-align:left}
+.board strong{display:block;font-size:clamp(18px,2vw,34px);margin-top:10px}
+.emerald .split{grid-template-columns:1.6fr 1fr}
+.emerald .line{justify-content:space-between;border-bottom:1px solid var(--edge);padding:14px 0;margin:0}
+.emerald .line span{flex:1}
+.emerald .fold{grid-template-columns:72px minmax(0,1fr)}
+.fold aside span,.fold .brand{display:none}
+.seed{position:fixed;inset:0;background:#031e18;color:#41edb2;z-index:10;display:grid;place-content:center;justify-items:center;font-size:30px;font-weight:bold;animation:reveal 1.6s forwards;pointer-events:none}
+.seed svg{animation:grow 1s}
+@keyframes grow{from{transform:scale(.15) rotate(-30deg)}}
+@keyframes reveal{70%{opacity:1}100%{opacity:0;visibility:hidden}}
+@media(max-width:950px){.goods,.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.emerald .split{grid-template-columns:100%}.emerald .board{grid-template-columns:60px minmax(0,1fr)}.board aside span,.board aside .brand,.board aside button:first-of-type{display:none}.emerald aside{padding:8px 4px}.emerald nav{font-size:13px;gap:12px;position:relative}.emerald .brand{font-size:19px}.journey{font-size:11px}.journey svg{width:42px;height:42px;padding:8px}.journey div:not(:last-child):after{top:20px}}
+@media(max-width:600px){.emerald .hero{background-position:76% center}.emerald .goods{gap:8px}.goods article>div+div,.board .stats button,.emerald article{padding:10px}.goods button{float:none;margin:4px 0}.goods h3{font-size:16px}.emerald .line{font-size:13px}.emerald .line span{flex:auto}.emerald .stats{gap:6px}.board small{font-size:11px;padding:3px}.emerald nav .brand{width:100%}}
+@media(prefers-reduced-motion:reduce){.seed{display:none}.journey svg{animation:none}}
+@media print{.board aside,.board button{display:none}.emerald .board{display:block}}

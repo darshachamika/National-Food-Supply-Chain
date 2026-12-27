@@ -1,3 +1,4 @@
+import Emerald from './Emerald';
 import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 
@@ -73,7 +74,7 @@ function App() {
     <Router>
       <ScrollToTop />
       <Routes>
-        <Route path="/" element={<PublicLayout user={user} setUser={setUser} cartCount={cartItems.length}><Home /></PublicLayout>} />
+        {['/','/tracking','/operations','/market','/basket','/account'].map(path=><Route key={path} path={path} element={<Emerald user={user}/>}/>)}
         <Route path="/about" element={<PublicLayout user={user} setUser={setUser} cartCount={cartItems.length}><About /></PublicLayout>} />
         <Route path="/services" element={<PublicLayout user={user} setUser={setUser} cartCount={cartItems.length}><Services /></PublicLayout>} />
         <Route path="/contact" element={<PublicLayout user={user} setUser={setUser} cartCount={cartItems.length}><Contact /></PublicLayout>} />
@@ -81,7 +82,6 @@ function App() {
         <Route path="/terms" element={<PublicLayout user={user} setUser={setUser} cartCount={cartItems.length}><TermsOfService /></PublicLayout>} />
         <Route path="/:topic" element={<PublicLayout user={user} setUser={setUser} cartCount={cartItems.length}><LearnMorePageWrapper /></PublicLayout>} />
         <Route path="/login" element={<Login setUser={setUser} />} />
-        <Route path="/tracking" element={<PublicLayout user={user} setUser={setUser} cartCount={cartItems.length}><Tracking /></PublicLayout>} />
 
         <Route path="/marketplace" element={
           <PublicLayout user={user} setUser={setUser} cartCount={cartItems.length}>

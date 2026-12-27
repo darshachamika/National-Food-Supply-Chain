@@ -1,207 +1,77 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import api from '../api/axios'; 
-const lgImage = '/hero.webp'; 
-import { User, Mail, Lock, ArrowRight, CheckCircle } from 'lucide-react';
+import React,{useState} from 'react'
+import {Link,useLocation,useNavigate} from 'react-router-dom'
+import {Sprout,UserRound,LockKeyhole,Eye,EyeOff,ArrowRight,ArrowLeft,LoaderCircle} from 'lucide-react'
+import api from '../api/axios'
+import './access.css'
 
-const Login = ({ setUser }) => {
-  const [isLogin, setIsLogin] = useState(true);
-  
-  // State Variables
-  const [username, setUsername] = useState(''); 
-  const [email, setEmail] = useState(''); 
-  const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
-  const [loading, setLoading] = useState(false);
-
-  const navigate = useNavigate();
-
-  // 🟢 Helper: Handle Success & Redirect
-  const handleSuccess = (userData) => {
-    // 1. Update Global User State
-    const userObj = { 
-        name: userData.name || username, 
-        role: userData.role, 
-        username: userData.name || username 
-    };
-    setUser(userObj);
-
-    // 2. Auto Navigate to Homepage
-    // (If you want Admins to go to Dashboard, uncomment the check below)
-    // if (userData.role === 'ADMIN' || userData.role === 'MANAGER') {
-    //    navigate('/dashboard');
-    // } else {
-        navigate('/'); // 🟢 EVERYONE goes to Homepage now
-    // }
-  };
-
-  const handleAuth = async (e) => {
-    e.preventDefault();
-    setError('');
-    setLoading(true);
-
-    try {
-      if (!isLogin) {
-        // --- 1. REGISTER ---
-        await api.post('/auth/register', {
-            username: username,
-            email: email,
-            password: password,
-            role: "PUBLIC" 
-        });
-
-        // --- 2. AUTO-LOGIN (New Feature) ---
-        // Instead of asking to login, we do it automatically!
-        const loginResponse = await api.post('/auth/login', {
-            username: username,
-            password: password
-        });
-        
-        handleSuccess(loginResponse.data);
-
-      } else {
-        // --- LOGIN ---
-        const response = await api.post('/auth/login', {
-            username: username,
-            password: password
-        });
-
-        handleSuccess(response.data);
-      }
-    } catch (err) {
-      
-      setError(!err.response || err.response.status >= 500 ? "The service is starting or unavailable. Please try again shortly." : isLogin ? "Invalid Username or Password" : "Username or Email already exists");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  return (
-    <div className='flex min-h-screen bg-gray-50'>
-      
-      {/* LEFT SIDE - FORM */}
-      <div className='z-10 flex items-center justify-center w-full p-8 bg-white shadow-2xl md:w-1/2 lg:p-16'>
-        <div className='w-full max-w-md space-y-6'>
-          
-          <div className='text-left'>
-            <h1 className='text-4xl font-extrabold tracking-tight text-emerald-800'>
-              {isLogin ? 'Welcome Back' : 'Create Account'}
-            </h1>
-            <p className='mt-2 text-gray-500'>
-              {isLogin ? 'Enter your credentials to access your account.' : 'Join the Sri Lankan Agriculture Marketplace today.'}
-            </p>
-          </div>
-
-          {error && (
-            <div className="p-4 text-sm text-red-700 border-l-4 border-red-500 bg-red-50 rounded-r-md animate-pulse">
-              {error}
-            </div>
-          )}
-
-          <form className='mt-8 space-y-5' onSubmit={handleAuth}>
-            
-            {/* 1. USERNAME (Always Visible) */}
-            <div>
-              <label className='block mb-1 text-sm font-bold text-gray-700'>Username</label>
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400 pointer-events-none">
-                  <User size={18} />
-                </div>
-                <input 
-                  type="text" 
-                  value={username} 
-                  onChange={(e) => setUsername(e.target.value)} 
-                  className='w-full py-3 pl-10 pr-4 transition-all border border-gray-300 outline-none rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-transparent' 
-                  placeholder='Enter username' 
-                  required 
-                />
-              </div>
-            </div>
-
-            {/* 2. EMAIL (Only for Signup) */}
-            {!isLogin && (
-              <div className="animate-fade-in-down">
-                <label className='block mb-1 text-sm font-bold text-gray-700'>Email Address</label>
-                <div className="relative">
-                    <div className="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400 pointer-events-none">
-                    <Mail size={18} />
-                    </div>
-                    <input 
-                    type="email" 
-                    value={email} 
-                    onChange={(e) => setEmail(e.target.value)} 
-                    className='w-full py-3 pl-10 pr-4 transition-all border border-gray-300 outline-none rounded-xl focus:ring-2 focus:ring-emerald-500' 
-                    placeholder='name@example.com' 
-                    required 
-                    />
-                </div>
-              </div>
-            )}
-
-            {/* 3. PASSWORD (Always Visible) */}
-            <div>
-              <label className='block mb-1 text-sm font-bold text-gray-700'>Password</label>
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400 pointer-events-none">
-                  <Lock size={18} />
-                </div>
-                <input 
-                  type="password" 
-                  value={password} 
-                  onChange={(e) => setPassword(e.target.value)} 
-                  className='w-full py-3 pl-10 pr-4 transition-all border border-gray-300 outline-none rounded-xl focus:ring-2 focus:ring-emerald-500' 
-                  placeholder='••••••••' 
-                  required 
-                />
-              </div>
-            </div>
-
-            <button 
-              type="submit" 
-              disabled={loading}
-              className='flex items-center justify-center w-full gap-2 px-4 py-3 font-bold text-white transition-all transform bg-emerald-700 shadow-lg rounded-xl hover:bg-emerald-800 hover:shadow-emerald-900/30 disabled:opacity-50 active:scale-95'
-            >
-              {loading ? 'Processing...' : (isLogin ? 'Sign In' : 'Create Account')}
-              {!loading && <ArrowRight size={18} />}
-            </button>
-          </form>
-
-          <div className='pt-4 text-center border-t border-gray-100'>
-            <p className='text-sm text-gray-500'>
-              {import.meta.env.PROD ? 'Access is limited to existing accounts. Public registration is closed.' : <>{isLogin ? "Don't have an account?" : "Already have an account?"}
-              <button 
-                onClick={() => { setIsLogin(!isLogin); setError(''); }} 
-                className='ml-2 font-bold text-emerald-700 underline transition-colors hover:text-emerald-900'
-              >
-                {isLogin ? 'Sign up' : 'Log in'}
-              </button></>}
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {/* RIGHT SIDE - IMAGE */}
-      <div className='relative hidden w-1/2 bg-emerald-900 md:block'>
-        <img src={lgImage} alt="Sri Lanka Agriculture" className='absolute inset-0 object-cover w-full h-full opacity-95' />
-        <div className="absolute inset-0 flex flex-col justify-end p-12 text-white bg-gradient-to-t from-emerald-900/90 to-transparent">
-            <h2 className="mb-2 text-3xl font-bold">Empowering Farmers.</h2>
-            <p className="text-lg text-emerald-100">Manage your marketplace and stock with LK Supply.</p>
-            
-            {/* Trust Badges */}
-            <div className="flex gap-4 mt-6">
-                <div className="flex items-center gap-2 px-4 py-2 rounded-lg bg-white/10 backdrop-blur-sm">
-                    <CheckCircle size={16} className="text-emerald-400" />
-                    <span className="text-sm font-medium">Account sign-in</span>
-                </div>
-                <div className="flex items-center gap-2 px-4 py-2 rounded-lg bg-white/10 backdrop-blur-sm">
-                    <CheckCircle size={16} className="text-emerald-400" />
-                    <span className="text-sm font-medium">Independent project</span>
-                </div>
-            </div>
-        </div>
-      </div>
-    </div>
-  );
-};
-
-export default Login;
+export default function Login({setUser}){
+ const signup=useLocation().pathname==='/signup'
+ const navigate=useNavigate()
+ const [show,toggle]=useState(false)
+ const [busy,setBusy]=useState(false)
+ const [error,setError]=useState('')
+ const [slow,setSlow]=useState(false)
+ async function submit(e){
+   e.preventDefault()
+   if(busy)return
+   const form=new FormData(e.currentTarget)
+   const username=form.get('username').trim(),password=form.get('password')
+   setError('')
+   if(!username)return setError('Enter your username.')
+   if(signup&&password!==form.get('confirm'))return setError('The two passwords don’t match.')
+   if(new TextEncoder().encode(password).length>72)return setError('Use a password of 72 bytes or fewer.')
+   setBusy(true)
+   let created=false, signedIn=false
+   const timer=setTimeout(()=>setSlow(true),6000)
+   try{
+     if(signup){
+       const res=await api.post('/auth/register',{username,password})
+       if(res.status!==201)throw Error()
+       created=true
+     }
+     const login=await api.post('/auth/login',{username,password})
+     if(!login.data?.name)throw Error()
+     signedIn=true
+     const {data}=await api.get('/auth/me')
+     if(!data?.username||data.username!==login.data.name)throw Error()
+     setUser(data)
+     navigate(['ADMIN','MANAGER'].includes(data.role)?'/dashboard':'/account',{replace:true})
+   }catch(err){
+     const s=err.response?.status
+     setError((created?'Your account was created. Switch to Sign in to retry. ':'')+
+       (signedIn?'The browser could not confirm your session. Allow cookies and try again.':
+        s===409?'That username is unavailable. Choose another or sign in.':
+        s===401?'Username or password is incorrect.':
+        s===400?'Check your username and password format.':
+        s===403?'Session check failed. Refresh and try again.':
+        s===429?'Too many attempts. Please wait before trying again.':
+        'The account service is unavailable. Please try again shortly.'))
+   }finally{clearTimeout(timer);setSlow(false);setBusy(false)}
+ }
+ return <main className="access">
+  <section className="access-photo">
+   <Link to="/"><Sprout size={34}/> LK Supply</Link>
+   <div><p>SRI LANKA  /  LK SUPPLY</p><h1>From farm<br/>to <span>future.</span></h1></div>
+  </section>
+  <section className="access-pane">
+   <div className="access-form">
+    <Link to="/" className="access-back"><ArrowLeft size={16}/> Back to market</Link>
+    <h2>{signup?'Create account':'Welcome back'}</h2>
+    <p>{signup?'Create a customer account for LK Supply.':'Sign in to your LK Supply account.'}</p>
+    <nav aria-label="Account access">{[['/login','Sign in'],['/signup','Create account']].map(([url,label])=><Link key={url} aria-current={(url==='/signup')===signup?'page':undefined} to={url}>{label}</Link>)}</nav>
+    <form onSubmit={submit}>
+     <label htmlFor="username">Username</label>
+     <div className="access-field"><UserRound/><input id="username" name="username" required autoComplete="username" autoCapitalize="none" spellCheck={false} placeholder="Your username" pattern={signup?'[a-zA-Z0-9._\\-]{3,32}':undefined} title={signup?'Use 3–32 letters, numbers, dots, underscores or hyphens':undefined}/></div>
+     {signup&&<small>3–32 letters, numbers, dots, underscores or hyphens.</small>}
+     <label htmlFor="password">Password</label>
+     <div className="access-field"><LockKeyhole/><input id="password" name="password" type={show?'text':'password'} required minLength={signup?10:1} autoComplete={signup?'new-password':'current-password'} placeholder={signup?'At least 10 characters':'Your password'}/><button type="button" onClick={()=>toggle(!show)} aria-label={show?'Hide password':'Show password'}>{show?<EyeOff/>:<Eye/>}</button></div>
+     {signup&&<><label htmlFor="confirm">Confirm password</label><div className="access-field"><LockKeyhole/><input id="confirm" name="confirm" type={show?'text':'password'} required autoComplete="new-password" placeholder="Repeat your password"/></div></>}
+     {error&&<div role="alert">{error}</div>}
+     <button className="access-submit" disabled={busy}>{busy?<><LoaderCircle className="animate-spin"/>Connecting…</>:<>{signup?'Create account':'Sign in'}<ArrowRight/></>}</button>
+     {slow&&<p role="status">The server is waking up. This may take a minute.</p>}
+    </form>
+    <Link className="access-guest" to="/operations">Explore the sample dashboard →</Link>
+   </div>
+  </section>
+ </main>
+}

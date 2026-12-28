@@ -1,11 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img">
-<title>LK Supply</title>
-<defs>
-<radialGradient id="sky" cx=".26" cy=".05" r="1.1"><stop stop-color="#https://national-food-supply-chain.vercel.app/"/><stop offset="1" stop-color="#090f24"/></radialGradient>
-<linearGradient id="rim" x2="1" y2="1"><stop stop-color="white"/><stop offset=".55" stop-color="#https://national-food-supply-chain.vercel.app/"/><stop offset="1" stop-color="white"/></linearGradient>
-</defs>
-<rect x="5" y="5" width="118" height="118" rx="33" fill="url(#sky)" stroke="url(#rim)" stroke-width="2"/>
-<circle cx="64" cy="64" r="49" stroke="white" stroke-opacity=".19" fill="none"/>
-<path transform="translate(14 14)" d="059669" stroke="white" stroke-linejoin="round" stroke-linecap="round" stroke-width="4" fill="none"/>
-<circle cx="99" cy="30" r="3" fill="white"/><circle cx="29" cy="98" r="2" fill="white"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img"><title>LK Supply</title><rect x="5" y="5" width="118" height="118" rx="30" fill="#064e3b"/><g transform="translate(16 16) scale(4)" fill="none" stroke="#bcf8ae" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M7 21h10M12 21v-4c0-5 2-8 6-10M12 17c0-3-3-5-6-5M14 10C12 4 17 3 22 3c0 6-2 10-8 7ZM12 16C5 19 2 14 2 9c6 0 10 1 10 7Z"/></g></svg>

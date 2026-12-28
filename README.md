@@ -1,29 +1,76 @@
-# React + Vite
+<div align="center">
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+<img src="docs/readme-mark.svg" width="112" alt="LK Supply icon" />
 
-Currently, two official plugins are available:
+# LK Supply
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### From the farm to the order tracker.
 
-## React Compiler
+A Sri Lankan agricultural marketplace with a shopping basket, order tracking and a workspace for monitoring stock, alerts and reports.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+<img alt="React" src="https://img.shields.io/badge/React-059669?style=for-the-badge&amp;logo=react&amp;logoColor=white" />
+<img alt="Vite" src="https://img.shields.io/badge/Vite-24334B?style=for-the-badge&amp;logo=vite&amp;logoColor=white" />
+<img alt="Axios" src="https://img.shields.io/badge/Axios-3949AB?style=for-the-badge&amp;logo=axios&amp;logoColor=white" />
+<img alt="Leaflet" src="https://img.shields.io/badge/Leaflet-6D28D9?style=for-the-badge&amp;logo=leaflet&amp;logoColor=white" />
 
-## Expanding the ESLint configuration
+[Visit site](https://national-food-supply-chain.vercel.app/) · [Walkthrough](#walkthrough) · [Architecture](#architecture) · [Run locally](#run-locally) · [Report an issue](https://github.com/darshachamika/National-Food-Supply-Chain/issues)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+</div>
 
-# Smart Food Supply Chain - Sri Lanka
-A React-based platform designed to digitize and optimize the food distribution network in Sri Lanka. This project aims to bridge the gap between local farmers, distributors, and consumers by providing real-time transparency, reducing food waste, and ensuring fair pricing.
+---
 
-## Key Features:
+## Walkthrough
 
-[Real-time Tracking:] Monitor food shipments from farm to market.
+### Two views of the same supply chain
 
-[Farmer Dashboard:] Empowering Sri Lankan farmers to list produce directly.
+A shopper wants to know where an order is. An operations user needs to see what is in stock. The frontend gives each a separate starting point.
 
-[Price Transparency:] Reducing intermediary exploitation through data-driven insights.
+1. Browse produce at `/market` and review selections at `/basket`.
+2. Open `/tracking` to follow an order.
+3. Use `/dashboard/stocks`, `/dashboard/alerts` and `/dashboard/reports` for operations.
 
-[Inventory Management:] Helping retailers manage stock to prevent spoilage.
+## Architecture
+
+```mermaid
+flowchart TD
+    A["Shopper"] --> B["Marketplace and basket"]
+    A["Shopper"] --> C["Tracking"]
+    D["Staff"] --> E["Operations dashboard"]
+    B["Marketplace and basket"] --> F["Axios client"]
+    C["Tracking"] --> F["Axios client"]
+    E["Operations dashboard"] --> F["Axios client"]
+    F["Axios client"] --> G["LK Supply API"]
+```
+
+The React app owns navigation and presentation. The separate API handles shared data and authentication.
+
+## Run locally
+
+### Start the frontend
+
+Install a Node.js version compatible with the Vite release in [package.json](package.json). Run these commands from the repository root.
+
+```sh
+npm install
+npm run dev
+```
+
+Open the local address printed by Vite. Start [lksupply-backend](https://github.com/darshachamika/lksupply-backend) separately for data and authentication. The [Axios client](src/api/axios.js) expects `http://localhost:8080/api` in development and a same-origin `/api` route in production.
+
+### Verify the integration
+
+1. Check that the marketplace loads items from the API.
+2. Add one item and compare its quantity in the basket.
+3. Check that a signed-in user can revisit a permitted dashboard page after a refresh.
+
+If a write fails, check the request to `/auth/csrf` and whether the browser sends the session cookie. Configure the deployed host to forward `/api` requests to the backend before routing other paths to the React app.
+
+### Frontend checks
+
+```sh
+npm run lint
+npm run build
+npm run preview
+```
+
+The test script is a placeholder. Use the manual checks above until automated tests are available.
